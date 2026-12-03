@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الفيزياء التفاعلية | الفصل 8: الكهرباء الساكنة (8-1 الشحنة الكهربائية)</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo و Tajawal للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        physicsDark: '#0f172a',
+                        physicsBlue: '#1e3a8a',
+                        electricGold: '#f59e0b',
+                        positiveRed: '#ef4444',
+                        negativeBlue: '#3b82f6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.39);
+            transform: translateY(-2px);
+        }
+        .charge-pos {
+            background-color: #ef4444;
+            color: white;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+        }
+        .charge-neg {
+            background-color: #3b82f6;
+            color: white;
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+        }
+        @keyframes pulseLightning {
+            0%, 100% { opacity: 0.3; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1.02); filter: drop-shadow(0 0 12px #f59e0b); }
+        }
+        .lightning-anim {
+            animation: pulseLightning 2.5s infinite ease-in-out;
+        }
+        @keyframes floatPaper {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(5deg); }
+        }
+        .paper-float {
+            animation: floatPaper 1.5s infinite ease-in-out;
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 1. الترويسة ولوحة التقدم (Header & Progress Tracker) -->
+    <header class="bg-gradient-to-l from-slate-900 via-blue-950 to-slate-900 text-white shadow-xl border-b-4 border-amber-500 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <!-- عنوان الفصل والدرس -->
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-400 text-2xl shadow-inner shrink-0">
+                        <i class="fa-solid fa-bolt lightning-anim"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-amber-400 mb-1">
+                            <span class="bg-amber-500/20 px-2.5 py-0.5 rounded-full border border-amber-500/30">الفيزياء - المرحلة الثانوية</span>
+                            <span>•</span>
+                            <span>دورة التعلم الخماسية (5E)</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                            الفصل 8: الكهرباء الساكنة <span class="text-amber-400 mx-1">|</span> الدرس 8-1: الشحنة الكهربائية
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- شريط التقدم العام ودلالة الألوان -->
+                <div class="flex flex-wrap items-center gap-3 bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="font-bold text-slate-300">دلالة الألوان بالكتاب:</span>
+                        <span class="inline-flex items-center gap-1 bg-red-500/20 text-red-300 px-2 py-0.5 rounded-md border border-red-500/30">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> موجبة (+)
+                        </span>
+                        <span class="inline-flex items-center gap-1 bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded-md border border-blue-500/30">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span> سالبة (-)
+                        </span>
+                    </div>
+                    <div class="h-5 w-px bg-slate-600 hidden sm:block"></div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-amber-300">الإتقان الكلي:</span>
+                        <div class="w-24 h-2.5 bg-slate-700 rounded-full overflow-hidden">
+                            <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <span id="overall-progress-text" class="text-xs font-extrabold text-white">0/3</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- لوحة أهداف الدرس الثلاثة وحالة الإنجاز -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 pt-3 border-t border-slate-800">
+                <!-- الهدف 1 -->
+                <div id="goal-card-1" class="bg-slate-800/60 border border-slate-700 rounded-xl p-2.5 flex items-center justify-between gap-2 transition-all">
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-6 h-6 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                        <p class="text-xs text-slate-200 leading-relaxed">توضيح أن الأجسام المشحونة تؤثر بقوى تجاذب وتنافر.</p>
+                    </div>
+                    <span id="goal-badge-1" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-700 text-slate-300 shrink-0">
+                        <i class="fa-regular fa-clock ml-1"></i>قيد التعلم
+                    </span>
+                </div>
+                <!-- الهدف 2 -->
+                <div id="goal-card-2" class="bg-slate-800/60 border border-slate-700 rounded-xl p-2.5 flex items-center justify-between gap-2 transition-all">
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-6 h-6 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                        <p class="text-xs text-slate-200 leading-relaxed">إثبات أن عملية الشحن هي فصل للشحنات الكهربائية، وليس إنتاجها.</p>
+                    </div>
+                    <span id="goal-badge-2" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-700 text-slate-300 shrink-0">
+                        <i class="fa-regular fa-clock ml-1"></i>قيد التعلم
+                    </span>
+                </div>
+                <!-- الهدف 3 -->
+                <div id="goal-card-3" class="bg-slate-800/60 border border-slate-700 rounded-xl p-2.5 flex items-center justify-between gap-2 transition-all">
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-6 h-6 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                        <p class="text-xs text-slate-200 leading-relaxed">وصف الاختلافات بين الموصلات والعوازل (وتأين الهواء).</p>
+                    </div>
+                    <span id="goal-badge-3" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-700 text-slate-300 shrink-0">
+                        <i class="fa-regular fa-clock ml-1"></i>قيد التعلم
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط التنقل التفاعلي بين مراحل دورة التعلم الخماسية (5E) -->
+    <nav class="bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5" id="nav-tabs">
+                <button onclick="switchPhase('engage')" id="tab-engage" class="tab-active flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm transition-all duration-200 border border-transparent">
+                    <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs">1</span>
+                    <span>التهيئة (Engage)</span>
+                </button>
+                <button onclick="switchPhase('explore')" id="tab-explore" class="bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm transition-all duration-200 border border-slate-200">
+                    <span class="w-6 h-6 rounded-full bg-slate-300/70 flex items-center justify-center text-xs">2</span>
+                    <span>الاستكشاف (Explore)</span>
+                </button>
+                <button onclick="switchPhase('explain')" id="tab-explain" class="bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm transition-all duration-200 border border-slate-200">
+                    <span class="w-6 h-6 rounded-full bg-slate-300/70 flex items-center justify-center text-xs">3</span>
+                    <span>الشرح (Explain)</span>
+                </button>
+                <button onclick="switchPhase('elaborate')" id="tab-elaborate" class="bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm transition-all duration-200 border border-slate-200">
+                    <span class="w-6 h-6 rounded-full bg-slate-300/70 flex items-center justify-center text-xs">4</span>
+                    <span>التوسع (Elaborate)</span>
+                </button>
+                <button onclick="switchPhase('evaluate')" id="tab-evaluate" class="col-span-2 sm:col-span-1 bg-amber-50 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm transition-all duration-200 border border-amber-300">
+                    <span class="w-6 h-6 rounded-full bg-amber-400/40 flex items-center justify-center text-xs">5</span>
+                    <span>التقويم (Evaluate)</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي للمراحل -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================================= -->
+        <!-- المرحلة 1: التهيئة والانخراط (ENGAGE)                     -->
+        <!-- ========================================================= -->
+        <section id="phase-engage" class="space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-l from-blue-900 to-indigo-900 p-6 text-white">
+                    <span class="inline-block bg-amber-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2">المرحلة الأولى: التهيئة والانخراط (Engage)</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">من شرارة مقبض الباب إلى صاعقة البرق!</h2>
+                    <p class="text-blue-100 mt-2 text-sm sm:text-base max-w-3xl">
+                        تتحكم الكهرباء الساكنة في عمل أجهزة مثل آلة الطباعة وآلة تصوير الأوراق، كما أن لها دوراً أساسياً في تشكل البرق المذهل في الطبيعة.
+                    </p>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- بطاقة 1: الشرارة الكهربائية والبرق -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-hand-sparkles"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-800 mb-2">المشي على السجاد ومقبض الباب</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                لعلك مشيت يوماً على سجادة في يوم جاف، وقد احتكّ حذاؤك بنسيجها، مما ولّد شرارة كهربائية صغيرة شعرت بها عندما لمست مقبض الباب الفلزي أو شخصاً آخر.
+                            </p>
+                        </div>
+                        <div class="mt-4 bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 font-semibold">
+                            <i class="fa-solid fa-circle-info ml-1 text-amber-600"></i>
+                            تختلف عمليتا الشحن والتفريغ في حالتي الشرارة الصغيرة والبرق من حيث المقدار، إلا أنهما <strong>متماثلتان في طبيعتهما الأساسية</strong>.
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 2: تجربة بنيامين فرانكلين -->
+                    <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-800 mb-2">تجربة بنيامين فرانكلين (1752م)</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                لاختبار التشابه بين الشرارة والبرق، طيّر فرانكلين طائرة ورقية وربط <strong>مفتاحاً فلزياً</strong> في نهاية الخيط المتصل بها. عند اقتراب عاصفة رعدية، انتصبت ألياف الخيط الرخوة وتنافرت، وعندما قرّب إصبعه من المفتاح حدثت شرارة كهربائية!
+                            </p>
+                        </div>
+                        <div class="mt-4 bg-red-50 border border-red-200 rounded-lg p-3 text-xs text-red-900 font-semibold">
+                            <i class="fa-solid fa-triangle-exclamation ml-1 text-red-600"></i>
+                            <strong>تحذير علمي:</strong> كانت هذه التجربة مجازفة خطيرة جداً؛ فقد حاول أحد العلماء إعادتها لاحقاً إلا أنه مات مصعوقاً!
+                        </div>
+                    </div>
+
+                    <!-- بطاقة 3: محاكاة بصرية سريعة للتفريغ -->
+                    <div class="bg-slate-900 text-white rounded-xl p-5 flex flex-col items-center justify-between relative overflow-hidden">
+                        <div class="text-center z-10">
+                            <h3 class="text-base font-bold text-amber-400">محاكاة لحظة التفريغ الكهربائي</h3>
+                            <p class="text-xs text-slate-300 mt-1">اضغط لتجربة لمس مقبض الباب بعد المشي على السجاد</p>
+                        </div>
+                        
+                        <div class="my-4 relative w-full h-36 bg-slate-800/80 rounded-xl border border-slate-700 flex items-center justify-around px-4" id="spark-box">
+                            <div class="text-center">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-blue-600/30 border-2 border-blue-400 flex items-center justify-center text-blue-300 text-xl">
+                                    <i class="fa-solid fa-hand-point-left"></i>
+                                </div>
+                                <span class="text-[11px] text-blue-300 mt-1 block">يد مشحونة (-)</span>
+                            </div>
+
+                            <div id="spark-bolt" class="text-3xl text-amber-400 opacity-0 transition-opacity duration-150">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+
+                            <div class="text-center">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-slate-600/50 border-2 border-slate-400 flex items-center justify-center text-slate-200 text-xl">
+                                    <i class="fa-solid fa-door-closed"></i>
+                                </div>
+                                <span class="text-[11px] text-slate-300 mt-1 block">مقبض فلزي</span>
+                            </div>
+                        </div>
+
+                        <button onclick="triggerDoorSpark()" class="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold rounded-xl text-sm transition shadow-lg">
+                            <i class="fa-solid fa-bolt ml-1"></i> قرّب إصبعك من المقبض
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سؤال التفكير الناقد (فكّر) -->
+            <div class="bg-gradient-to-l from-amber-50 to-orange-50 rounded-2xl p-6 border-2 border-amber-300 shadow-sm">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl shrink-0 shadow">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-extrabold text-amber-950 mb-1">فكّر <i class="fa-solid fa-caret-left text-amber-600 mr-1"></i></h3>
+                        <p class="text-base font-bold text-slate-800 mb-3">
+                            ما أسباب تراكم الشحنات على السحب الرعدية؟ وكيف يحدث تفريغها على شكل برق؟
+                        </p>
+                        <textarea id="engage-think-input" rows="2" placeholder="اكتب توقعك وتفسيرك العلمي هنا قبل استعراض الإجابة..." class="w-full p-3 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                        
+                        <div class="mt-3 flex flex-wrap items-center gap-3">
+                            <button onclick="toggleEngageAnswer()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-2 px-5 rounded-xl text-sm transition shadow">
+                                <i class="fa-solid fa-eye ml-1"></i> إظهار التفسير العلمي
+                            </button>
+                        </div>
+
+                        <div id="engage-think-answer" class="hidden mt-4 p-4 bg-white rounded-xl border border-amber-200 text-sm text-slate-700 leading-relaxed shadow-inner">
+                            <strong class="text-blue-900 block mb-1">التفسير العلمي:</strong>
+                            تؤدي التيارات الهوائية الصاعدة والهابطة واحتكاك قطرات الماء وبلورات الجليد داخل السحابة الرعدية إلى فصل الشحنات الكهربائية؛ فيصبح أسفل السحابة سالب الشحنة وأعلاها موجب الشحنة. وعندما تصبح الشحنات الزائدة كبيرة بشكل كافٍ، تؤدي إلى تأين جزيئات الهواء وتحوله إلى بلازما موصلة، فتتفرغ الشحنات بين السحابة والأرض مولّدة شرارة ضخمة لامعة تسمى <strong>البرق</strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="switchPhase('explore')" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-xl shadow-md transition flex items-center gap-2">
+                    <span>الانتقال إلى المرحلة 2: الاستكشاف</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- المرحلة 2: الاستكشاف (EXPLORE)                            -->
+        <!-- ========================================================= -->
+        <section id="phase-explore" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200">
+                <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">المرحلة الثانية: الاستكشاف العملي (Explore)</span>
+                <h2 class="text-2xl font-extrabold text-slate-900">مختبر الكهرباء الساكنة الافتراضي</h2>
+                <p class="text-slate-600 text-sm mt-1">أجرِ التجربتين التفاعليتين التاليتين لاكتشاف سلوك الشحنات الكهربائية والقوى المؤثرة عن بُعد.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- محاكاة 1: التجربة الاستهلالية (المسطرة وقصاصات الورق) -->
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="bg-slate-800 text-white p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-amber-400 font-bold">التجربة الاستهلالية (ص 233)</span>
+                            <h3 class="text-lg font-extrabold">أيّ القوى تؤثر عن بُعد؟</h3>
+                        </div>
+                        <span id="ruler-charge-status" class="text-xs px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 font-bold">
+                            المسطرة: متعادلة
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong>سؤال التجربة:</strong> ماذا يحدث عند دلك مسطرة بلاستيكية بقطعة صوف ثم تقريبها إلى قصاصات ورقية (100-150 قصاصة)؟
+                        </p>
+
+                        <!-- مسرح المحاكاة 1 -->
+                        <div class="relative h-64 bg-gradient-to-b from-sky-50 to-slate-100 rounded-xl border-2 border-slate-200 overflow-hidden select-none" id="sim1-stage">
+                            <!-- مؤشر الزمن المتبقي للشحنة -->
+                            <div class="absolute top-2 right-2 bg-white/90 backdrop-blur px-2.5 py-1 rounded-lg border border-slate-200 text-[11px] font-bold text-slate-700 z-10">
+                                قوة الشحنة: <span id="ruler-charge-pct" class="text-blue-600">0%</span>
+                            </div>
+
+                            <!-- المسطرة البلاستيكية -->
+                            <div id="sim1-ruler" class="absolute top-6 left-1/2 -translate-x-1/2 w-64 h-10 rounded-lg bg-gradient-to-r from-pink-500/80 to-rose-500/80 border border-rose-600 shadow-lg flex items-center justify-between px-3 text-white text-xs font-bold transition-all duration-500">
+                                <span>مسطرة بلاستيكية</span>
+                                <div id="ruler-charges-icons" class="flex gap-1 text-blue-200 font-extrabold"></div>
+                            </div>
+
+                            <!-- قطعة الصوف -->
+                            <div id="sim1-wool" class="hidden absolute top-4 left-1/2 -translate-x-1/2 w-24 h-14 rounded-2xl bg-amber-200 border-2 border-amber-400 shadow-md flex items-center justify-center text-amber-900 font-bold text-xs z-20 transition-all">
+                                <i class="fa-solid fa-mitten ml-1"></i> صوف
+                            </div>
+
+                            <!-- قصاصات الورق على الطاولة -->
+                            <div id="paper-scraps-container" class="absolute bottom-2 inset-x-4 h-28 flex flex-wrap items-end justify-center gap-2 p-2">
+                                <!-- تولد القصاصات برمجياً -->
+                            </div>
+                            <div class="absolute bottom-0 inset-x-0 h-2 bg-amber-800/30"></div>
+                        </div>
+
+                        <!-- أزرار التحكم بالتجربة 1 -->
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="rubRulerWithWool()" class="py-2.5 px-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-hand-sparkles"></i> 1. ادلك بالصوف
+                            </button>
+                            <button onclick="approachRulerToPapers()" id="btn-approach-ruler" disabled class="py-2.5 px-3 bg-blue-600 disabled:bg-slate-300 hover:bg-blue-700 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-arrow-down"></i> 2. قرّب للقصاصات
+                            </button>
+                            <button onclick="resetSim1()" class="py-2.5 px-3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-rotate-right"></i> إعادة
+                            </button>
+                        </div>
+
+                        <!-- استنتاج التجربة 1 -->
+                        <div id="sim1-feedback" class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 leading-relaxed">
+                            <strong>ملاحظة:</strong> قبل الدلك، تؤثر في القصاصات قوة الجاذبية الأرضية وقوة الطاولة العمودية. ابدأ بدلك المسطرة بالصوف!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محاكاة 2: تجربة الأشرطة اللاصقة B و T -->
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="bg-slate-800 text-white p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-amber-400 font-bold">استكشاف التفاعلات الكهربائية (ص 234-235)</span>
+                            <h3 class="text-lg font-extrabold">تجربة الأشرطة اللاصقة (B و T)</h3>
+                        </div>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-blue-900 text-blue-200 font-bold border border-blue-700">
+                            الشكل 8-2
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            اختبر سلوك الشحنات المتماثلة والشحنات المختلفة عند سحب الأشرطة اللاصقة وتقريب أجسام مشحونة منها:
+                        </p>
+
+                        <!-- مسرح المحاكاة 2 -->
+                        <div class="relative h-64 bg-slate-50 rounded-xl border-2 border-slate-200 p-4 flex flex-col items-center justify-between">
+                            <div class="w-full flex justify-between items-center text-xs font-bold">
+                                <span id="tape-mode-label" class="bg-slate-200 text-slate-800 px-2.5 py-1 rounded-lg">الوضع: اختر تجربة أدناه</span>
+                                <span id="tape-result-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500">في انتظار التجربة</span>
+                            </div>
+
+                            <!-- منطقة الأشرطة المعلقة -->
+                            <div class="relative w-full h-36 flex items-center justify-center gap-12" id="tapes-arena">
+                                <!-- الشريط الأيمن -->
+                                <div id="tape-right" class="w-10 h-28 bg-amber-300/90 border-2 border-amber-500 rounded-b-lg shadow flex flex-col items-center justify-around py-2 transition-all duration-500">
+                                    <span class="text-xs font-black text-slate-900" id="tape-right-name">T</span>
+                                    <div id="tape-right-charges" class="flex flex-col gap-1 text-xs font-extrabold"></div>
+                                </div>
+
+                                <!-- مؤشر القوة بين الشريطين -->
+                                <div id="tape-force-indicator" class="text-sm font-extrabold text-slate-600 bg-white px-3 py-1 rounded-full shadow border border-slate-200">
+                                    ؟
+                                </div>
+
+                                <!-- الشريط الأيسر -->
+                                <div id="tape-left" class="w-10 h-28 bg-amber-300/90 border-2 border-amber-500 rounded-b-lg shadow flex flex-col items-center justify-around py-2 transition-all duration-500">
+                                    <span class="text-xs font-black text-slate-900" id="tape-left-name">B</span>
+                                    <div id="tape-left-charges" class="flex flex-col gap-1 text-xs font-extrabold"></div>
+                                </div>
+                            </div>
+
+                            <!-- شريط اختبار تقريب جسم مشحون -->
+                            <div class="w-full flex items-center justify-center gap-2 pt-2 border-t border-slate-200">
+                                <span class="text-[11px] font-bold text-slate-600">قرّب جسماً مشحوناً من (T) و (B):</span>
+                                <button onclick="testRodWithTapes('comb')" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-900 text-xs font-bold border border-blue-300 transition">
+                                    مشط بلاستيكي مدلوك بالصوف (-)
+                                </button>
+                                <button onclick="testRodWithTapes('glass')" class="px-2.5 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-900 text-xs font-bold border border-red-300 transition">
+                                    زجاج مدلوك بالحرير (+)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- أزرار التحكم بالتجربة 2 -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="runSimilarTapes()" class="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition shadow-sm">
+                                <i class="fa-solid fa-arrows-left-right ml-1"></i> 1. شريطان متماثلان (سُحبا من الطاولة)
+                            </button>
+                            <button onclick="runDifferentTapes()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition shadow-sm">
+                                <i class="fa-solid fa-arrows-to-dot ml-1"></i> 2. شريطان مختلفان (علوي T وسفلي B)
+                            </button>
+                        </div>
+
+                        <!-- استنتاج التجربة 2 -->
+                        <div id="sim2-feedback" class="bg-slate-100 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 leading-relaxed">
+                            اختر إحدى الحالتين لملاحظة قوى التنافر أو التجاذب وتحديد نوع شحنة كل شريط!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="switchPhase('engage')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-6 rounded-xl transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span>السابق: التهيئة</span>
+                </button>
+                <button onclick="switchPhase('explain')" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-xl shadow-md transition flex items-center gap-2">
+                    <span>الانتقال إلى المرحلة 3: الشرح والتفسير</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- المرحلة 3: الشرح والتفسير (EXPLAIN)                       -->
+        <!-- ========================================================= -->
+        <section id="phase-explain" class="hidden space-y-6">
+            <!-- المفردات الأساسية للدرس -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200">
+                <span class="inline-block bg-blue-100 text-blue-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">المرحلة الثالثة: الشرح وبناء المفاهيم (Explain)</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 mb-4">المفاهيم العلمية والمفردات الأساسية</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                        <h4 class="font-extrabold text-amber-900 text-sm mb-1"><i class="fa-solid fa-bolt ml-1 text-amber-600"></i> الكهرباء الساكنة (الكهروسكونية)</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">دراسة الشحنات الكهربائية التي تتجمع وتُحتجز في مكان ما، ويمكن ملاحظة آثارها من البرق وحتى المستوى المجهري للذرات.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+                        <h4 class="font-extrabold text-indigo-900 text-sm mb-1"><i class="fa-solid fa-atom ml-1 text-indigo-600"></i> الذرة المتعادلة</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">تكون الذرة متعادلة كهربائياً عندما تكون الشحنة الموجبة في النواة مساوية للشحنة السالبة للإلكترونات التي تدور حول النواة.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                        <h4 class="font-extrabold text-rose-900 text-sm mb-1"><i class="fa-solid fa-shield-halved ml-1 text-rose-600"></i> المادة العازلة</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">المادة التي لا تنتقل خلالها الشحنة الكهربائية بسهولة، وتبقى الشحنات في المكان الذي وُضعت فيه (مثل الزجاج، الخشب الجاف، البلاستيك، الهواء الجاف).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <h4 class="font-extrabold text-emerald-900 text-sm mb-1"><i class="fa-solid fa-plug-circle-bolt ml-1 text-emerald-600"></i> المادة الموصلة</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">المادة التي تسمح بانتقال الشحنات الكهربائية خلالها بسهولة لوجود إلكترونات حرة الحركة (مثل النحاس، الألومنيوم، الجرافيت، البلازما).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويبات الشرح التفصيلية الثلاثة المرتبطة بالأهداف -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="flex flex-wrap border-b border-slate-200 bg-slate-50">
+                    <button onclick="switchExplainTab(1)" id="exp-tab-1" class="flex-1 py-3.5 px-4 text-sm font-extrabold text-blue-700 border-b-4 border-blue-700 bg-white transition">
+                        أولاً: الأجسام المشحونة وسلسلة الدلك (الهدف 1)
+                    </button>
+                    <button onclick="switchExplainTab(2)" id="exp-tab-2" class="flex-1 py-3.5 px-4 text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+                        ثانياً: النظرة المجهرية وفصل الشحنة (الهدف 2)
+                    </button>
+                    <button onclick="switchExplainTab(3)" id="exp-tab-3" class="flex-1 py-3.5 px-4 text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+                        ثالثاً: الموصلات والعوازل (الهدف 3)
+                    </button>
+                </div>
+
+                <!-- محتوى التبويب 1: الأجسام المشحونة وسلسلة الدلك -->
+                <div id="exp-content-1" class="p-6 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 space-y-4">
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <h3 class="text-lg font-extrabold text-slate-900 mb-2">أصل التسمية وقاعدة الشحنات</h3>
+                                <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                                    لاحظ قدماء الإغريق آثاراً مماثلة للمسطرة المدلوكة عندما دلكوا <strong>العنبر (الكهرمان)</strong>، وترجمة كلمة عنبر إلى اللغة اليونانية هي <strong>"إلكترون"</strong>، وتُسمى خاصية الجذب هذه الآن الكهرباء، وتُسمى الأجسام التي تبدي تفاعلاً كهربائياً بعد الدلك <strong>الأجسام المشحونة</strong>.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="bg-red-50 border border-red-200 p-3 rounded-xl flex items-center gap-3">
+                                        <div class="text-red-600 font-black text-lg">(+ مع +) أو (- مع -)</div>
+                                        <div class="text-xs font-bold text-red-900">الشحنات المتماثلة <strong>تتنافر</strong></div>
+                                    </div>
+                                    <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl flex items-center gap-3">
+                                        <div class="text-emerald-600 font-black text-lg">(+ مع -)</div>
+                                        <div class="text-xs font-bold text-emerald-900">الشحنات المختلفة <strong>تتجاذب</strong></div>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-3 bg-white p-3 rounded-lg border border-slate-200">
+                                    <i class="fa-solid fa-star text-amber-500 ml-1"></i>
+                                    أطلق <strong>بنيامين فرانكلين</strong> اسم الشحنة الموجبة (+) والشحنة السالبة (-)، ووفق تسميته فإن <strong>المطاط والبلاستيك</strong> يشحنان عادة بشحنات سالبة عند دلكهما، أما <strong>الزجاج والصوف</strong> فيشحنان عادة بشحنات موجبة.
+                                </p>
+                            </div>
+
+                            <!-- مختبر سلسلة الدلك التفاعلي -->
+                            <div class="bg-blue-50/70 p-5 rounded-xl border border-blue-200">
+                                <h4 class="font-extrabold text-blue-950 text-base mb-2"><i class="fa-solid fa-flask ml-1 text-blue-600"></i> محاكي سلسلة الدلك الكهربائي (الشكل 8-3)</h4>
+                                <p class="text-xs text-slate-600 mb-3">اختر مادتين لدلكهما معاً ومعرفة أيهما يفقد إلكترونات (يصبح موجباً) وأيهما يكتسب إلكترونات (يصبح سالباً):</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">المادة الأولى:</label>
+                                        <select id="tribo-mat1" onchange="calculateTribo()" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold">
+                                            <option value="1">يد الإنسان (الأعلى فقداً للإلكترونات)</option>
+                                            <option value="2">زجاج</option>
+                                            <option value="3">شعر الإنسان</option>
+                                            <option value="4">نايلون</option>
+                                            <option value="5" selected>صوف</option>
+                                            <option value="6">فراء الحيوانات</option>
+                                            <option value="7">حرير</option>
+                                            <option value="8">ألومنيوم</option>
+                                            <option value="9">ورق</option>
+                                            <option value="10">قطن</option>
+                                            <option value="11">خشب</option>
+                                            <option value="12">عنبر</option>
+                                            <option value="13">مطاط البالونات</option>
+                                            <option value="14">مطاط صلب (أبونايت)</option>
+                                            <option value="15">نيكل، نحاس، فضة، ذهب</option>
+                                            <option value="16">بوليستر</option>
+                                            <option value="17">بولي إيثيلين (بلاستيك)</option>
+                                            <option value="18">تيفلون (الأكثر اكتساباً للإلكترونات)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">المادة الثانية:</label>
+                                        <select id="tribo-mat2" onchange="calculateTribo()" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold">
+                                            <option value="1">يد الإنسان</option>
+                                            <option value="2">زجاج</option>
+                                            <option value="3">شعر الإنسان</option>
+                                            <option value="4">نايلون</option>
+                                            <option value="5">صوف</option>
+                                            <option value="6">فراء الحيوانات</option>
+                                            <option value="7">حرير</option>
+                                            <option value="8">ألومنيوم</option>
+                                            <option value="9">ورق</option>
+                                            <option value="10">قطن</option>
+                                            <option value="11">خشب</option>
+                                            <option value="12">عنبر</option>
+                                            <option value="13">مطاط البالونات</option>
+                                            <option value="14" selected>مطاط صلب (أبونايت)</option>
+                                            <option value="15">نيكل، نحاس، فضة، ذهب</option>
+                                            <option value="16">بوليستر</option>
+                                            <option value="17">بولي إيثيلين (بلاستيك)</option>
+                                            <option value="18">تيفلون</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="tribo-result" class="p-3.5 rounded-xl bg-white border border-blue-200 text-xs leading-relaxed"></div>
+                            </div>
+                        </div>
+
+                        <!-- رسم سلسلة الدلك الكهربائي (الشكل 8-3) -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col justify-between">
+                            <div class="text-center mb-2">
+                                <span class="text-xs text-amber-400 font-bold">الشكل 8-3</span>
+                                <h4 class="font-extrabold text-sm">سلسلة الدلك الكهربائي</h4>
+                                <p class="text-[11px] text-slate-300">الأكثر فقداً للإلكترونات (+) في الأعلى</p>
+                            </div>
+                            <div class="space-y-1 text-center text-[11px] font-bold my-1">
+                                <div class="py-1 rounded bg-purple-700">يد الإنسان (موجب جداً +)</div>
+                                <div class="py-1 rounded bg-red-700">زجاج • شعر الإنسان • نايلون</div>
+                                <div class="py-1 rounded bg-orange-600">صوف • فراء الحيوانات • حرير</div>
+                                <div class="py-1 rounded bg-amber-500 text-slate-950">ألومنيوم • ورق • قطن • خشب</div>
+                                <div class="py-1 rounded bg-emerald-600">عنبر • مطاط البالونات • مطاط صلب</div>
+                                <div class="py-1 rounded bg-cyan-600">نيكل، نحاس، فضة، ذهب • بوليستر</div>
+                                <div class="py-1 rounded bg-blue-700">بولي إيثيلين • تيفلون (سالب جداً -)</div>
+                            </div>
+                            <p class="text-[11px] text-center text-blue-300 mt-1">الأكثر اكتساباً للإلكترونات (-) في الأسفل</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محتوى التبويب 2: النظرة المجهرية وفصل الشحنة -->
+                <div id="exp-content-2" class="hidden p-6 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <h3 class="text-lg font-extrabold text-slate-900 mb-2">النظرة المجهرية للشحنة والذرة</h3>
+                                <ul class="space-y-2.5 text-sm text-slate-700">
+                                    <li class="flex items-start gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                        <span><strong>ج. ج. طومسون (1897م):</strong> اكتشف أن المواد جميعها تحتوي على جسيمات صغيرة جداً سالبة الشحنة تسمى <strong>الإلكترونات</strong>.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                        <span><strong>أرنست راذرفورد (1909-1911م):</strong> اكتشف جسماً مركزياً ذا شحنة موجبة تتركز فيه كتلة الذرة يسمى <strong>النواة</strong>.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                        <span><strong>اكتساب الشحنة وفصلها:</strong> الشحنة محفوظة؛ أي أن الشحنات المفردة <strong>لا يمكن أن تفنى أو تُستحدث</strong>، وكل ما يحدث هو انتقال الإلكترونات من جسم لآخر، فتتكون الشحنات الموجبة والسالبة على شكل أزواج.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 text-xs text-amber-950 leading-relaxed">
+                                <strong>أمثلة من الطبيعة والحياة:</strong>
+                                <ul class="list-disc list-inside mt-1 space-y-1">
+                                    <li><strong>دلك المطاط بالصوف:</strong> تنتقل الإلكترونات من ذرات الصوف إلى ذرات المطاط، فيصبح المطاط سالب الشحنة والصوف موجب الشحنة، ويبقى المجموع الكلي للشحنة محفوظاً.</li>
+                                    <li><strong>إطارات السيارات المتحركة والسحب الرعدية:</strong> تنفصل الشحنات فيها بانتقال الإلكترونات ولا تُستحدث من العدم.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- محاكاة مجهرية: دلك قضيب مطاط صلب بقطعة صوف (الشكل 8-4) -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs text-amber-400 font-bold">الشكل 8-4 (النموذج المجهري)</span>
+                                <h3 class="text-lg font-extrabold">محاكاة انتقال الإلكترونات: المطاط والصوف</h3>
+                                <p class="text-xs text-slate-300 mt-1">انقر على زر الدلك لمشاهدة انتقال الإلكترونات (-) من الصوف إلى قضيب المطاط الصلب.</p>
+                            </div>
+
+                            <div class="my-4 bg-slate-800 rounded-xl p-4 border border-slate-700 space-y-4">
+                                <!-- قضيب المطاط -->
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="font-bold text-amber-300">قضيب مطاط صلب</span>
+                                        <span id="rubber-net-label" class="font-bold text-slate-300">متعادل (4+ ، 4-)</span>
+                                    </div>
+                                    <div id="rubber-particles" class="h-12 bg-amber-900/50 border-2 border-amber-600 rounded-xl flex items-center justify-around px-3">
+                                        <!-- يملأ برمجياً -->
+                                    </div>
+                                </div>
+
+                                <!-- سهم الانتقال -->
+                                <div class="text-center">
+                                    <span id="electron-transfer-arrow" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-slate-700 text-slate-300">
+                                        لا يوجد انتقال للإلكترونات حالياً
+                                    </span>
+                                </div>
+
+                                <!-- قطعة الصوف -->
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="font-bold text-sky-300">قطعة صوف</span>
+                                        <span id="wool-net-label" class="font-bold text-slate-300">متعادلة (4+ ، 4-)</span>
+                                    </div>
+                                    <div id="wool-particles" class="h-14 bg-sky-900/40 border-2 border-sky-500 rounded-xl flex items-center justify-around px-3">
+                                        <!-- يملأ برمجياً -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <button onclick="simulateMicroRub()" class="flex-1 py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold rounded-xl text-xs transition">
+                                    <i class="fa-solid fa-wand-magic-sparkles ml-1"></i> ادلك المطاط بالصوف (انقل الإلكترونات)
+                                </button>
+                                <button onclick="resetMicroRub()" class="py-2.5 px-4 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-xl text-xs transition">
+                                    إعادة التعادل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محتوى التبويب 3: الموصلات والعوازل -->
+                <div id="exp-content-3" class="hidden p-6 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- مقارنة بصرية تفاعلية (الشكل 8-5) -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-blue-700">الشكل 8-5 (توزيع الشحنات)</span>
+                                <h3 class="text-lg font-extrabold text-slate-900">قارن بين سلوك الشحنات على الموصل والعازل</h3>
+                                <p class="text-xs text-slate-600 mt-1">انقر على الكرتين لإضافة شحنات كهربائية وملاحظة كيف تتوزع في كل حالة:</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 my-4">
+                                <!-- كرة موصلة -->
+                                <div class="bg-white p-3 rounded-xl border border-slate-300 text-center">
+                                    <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-2">a) كرة موصلة (فلز)</span>
+                                    <div onclick="addChargeToSphere('conductor')" id="conductor-sphere" class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-slate-200 to-slate-400 border-2 border-slate-500 relative cursor-pointer shadow-inner flex items-center justify-center hover:scale-105 transition">
+                                        <span class="text-[11px] font-bold text-slate-700 pointer-events-none">انقر للشحن</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-600 mt-2 font-semibold">تتوزع الشحنات بسرعة على <strong>كامل السطح الخارجي</strong></p>
+                                </div>
+
+                                <!-- كرة عازلة -->
+                                <div class="bg-white p-3 rounded-xl border border-slate-300 text-center">
+                                    <span class="inline-block bg-rose-100 text-rose-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-2">b) كرة عازلة (بلاستيك)</span>
+                                    <div onclick="addChargeToSphere('insulator')" id="insulator-sphere" class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-amber-100 to-amber-300 border-2 border-amber-500 relative cursor-pointer shadow-inner flex items-center justify-center hover:scale-105 transition">
+                                        <span class="text-[11px] font-bold text-amber-900 pointer-events-none">انقر للشحن</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-600 mt-2 font-semibold">تبقى الشحنات في <strong>المكان الذي وُضعت فيه</strong> ولا تتحرك</p>
+                                </div>
+                            </div>
+
+                            <button onclick="resetSpheres()" class="w-full py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs transition">
+                                تفريغ الكرتين
+                            </button>
+                        </div>
+
+                        <!-- الشرح وتطبيق الفيزياء (الألماس والجرافيت) -->
+                        <div class="space-y-4">
+                            <div class="bg-white p-5 rounded-xl border border-slate-200">
+                                <h4 class="font-extrabold text-slate-900 text-base mb-2">لماذا تعد الفلزات موصلات ممتازة؟</h4>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    يوجد في كل ذرة فلز إلكترون واحد على الأقل يمكن أن ينفصل عنها بسهولة، وتؤثر هذه الإلكترونات وكأنها تابعة لذرات الفلز جميعها وليس لذرة معينة؛ أي تتحرك بحرية خلال قطعة الفلز. لذا يُستخدم <strong>النحاس والألومنيوم</strong> لنقل الكهرباء، كما تعد <strong>البلازما</strong> (غاز متأين بدرجة كبيرة) و<strong>الجرافيت</strong> موصلين جيدين.
+                                </p>
+                            </div>
+
+                            <!-- تطبيق الفيزياء: موصل أم عازل؟ -->
+                            <div class="bg-emerald-950 text-white p-5 rounded-xl border-2 border-emerald-600 shadow">
+                                <div class="flex items-center gap-2 text-emerald-400 text-xs font-extrabold mb-1">
+                                    <i class="fa-solid fa-gem"></i>
+                                    <span>تطبيق الفيزياء: موصل أم عازل؟</span>
+                                </div>
+                                <h4 class="text-base font-extrabold mb-2">لغز الكربون: الألماس عازل والجرافيت موصل!</h4>
+                                <p class="text-xs text-emerald-100 leading-relaxed mb-3">
+                                    يعتمد تصنيف العنصر أحياناً على الشكل البلوري الذي يتخذه؛ فرغم أن الألماس والجرافيت يتركبان معاً من ذرات <strong>الكربون</strong>:
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                    <div class="bg-emerald-900/70 p-3 rounded-lg border border-emerald-700">
+                                        <strong class="text-amber-300 block mb-1">💎 الألماس (عازل):</strong>
+                                        ترتبط كل ذرة كربون بقوة مع <strong>أربع ذرات كربون</strong> أخرى، فلا توجد إلكترونات حرة.
+                                    </div>
+                                    <div class="bg-emerald-900/70 p-3 rounded-lg border border-emerald-700">
+                                        <strong class="text-emerald-300 block mb-1">✏️ الجرافيت (موصل):</strong>
+                                        تكوّن ذرات الكربون ثلاث روابط قوية و<strong>رابطة رابعة ضعيفة</strong> تسمح للإلكترونات بحركة محدودة.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="switchPhase('explore')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-6 rounded-xl transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span>السابق: الاستكشاف</span>
+                </button>
+                <button onclick="switchPhase('elaborate')" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-3 px-6 rounded-xl shadow-md transition flex items-center gap-2">
+                    <span>الانتقال إلى المرحلة 4: التوسع والإثراء</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- المرحلة 4: التوسع والإثراء (ELABORATE)                    -->
+        <!-- ========================================================= -->
+        <section id="phase-elaborate" class="hidden space-y-6">
+            <!-- عندما يصبح الهواء موصلاً -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200">
+                <span class="inline-block bg-purple-100 text-purple-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">المرحلة الرابعة: التوسع والتطبيق (Elaborate)</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 mb-3">متى يصبح الهواء العازل موصلاً؟ (تكوّن البلازما)</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                    <div class="lg:col-span-2 space-y-3 text-sm text-slate-700 leading-relaxed">
+                        <p>
+                            يُعدّ الهواء الجاف في الظروف العادية <strong>مادة عازلة</strong>، إلا أنه تحت ظروف معينة تتحرك الشحنات خلاله كما لو كان موصلاً!
+                        </p>
+                        <p>
+                            لكي تحدث الشرارة الكهربائية (بين إصبعك ومقبض الباب) أو البرق (بين السحب الرعدية والأرض)، يجب أن تتكون جسيمات مشحونة حرة الحركة في الهواء المتعادل. فعندما تكون الشحنات الزائدة كبيرة بشكل كافٍ، تعمل على <strong>فصل الإلكترونات من جزيئات الهواء</strong>.
+                        </p>
+                        <div class="bg-purple-50 border-r-4 border-purple-600 p-4 rounded-xl">
+                            <h4 class="font-extrabold text-purple-950 text-sm mb-1">ما هي البلازما؟</h4>
+                            <p class="text-xs text-purple-900">
+                                هي الحالة المتأينة التي تتكون من <strong>إلكترونات وذرات موجبة الشحنة وذرات سالبة الشحنة حرة الحركة</strong>، وتُعدّ موصلاً ممتازاً للكهرباء، ويولّد تفريغ الشحنات من خلال هذه الموصلات شرراً لامعاً يسمى البرق أو الشرارة الكهربائية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- مخطط تسلسل تأين الهواء -->
+                    <div class="bg-slate-900 text-white p-5 rounded-2xl space-y-3">
+                        <h4 class="text-center font-extrabold text-amber-400 text-sm">مراحل تحول الهواء إلى موصل</h4>
+                        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 text-xs text-center">
+                            <span class="text-slate-400 block">1. الحالة الطبيعية</span>
+                            <strong>هواء متعادل (مادة عازلة)</strong>
+                        </div>
+                        <div class="text-center text-amber-400"><i class="fa-solid fa-arrow-down"></i></div>
+                        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 text-xs text-center">
+                            <span class="text-slate-400 block">2. تراكم شحنات زائدة كبيرة</span>
+                            <strong>فصل الإلكترونات عن جزيئات الهواء</strong>
+                        </div>
+                        <div class="text-center text-amber-400"><i class="fa-solid fa-arrow-down"></i></div>
+                        <div class="bg-purple-900/60 p-3 rounded-xl border border-purple-500 text-xs text-center">
+                            <span class="text-purple-300 block">3. تكوّن البلازما (موصل لحظي)</span>
+                            <strong>حدوث البرق أو الشرارة وتفريغ الشحنة</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تطبيقات من أسئلة مراجعة الدرس 8-1 (صفحة 238) -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200">
+                <h3 class="text-xl font-extrabold text-slate-900 mb-1"><i class="fa-solid fa-brain text-blue-600 ml-2"></i>تطبيقات التفكير العلمي (من مراجعة الدرس 8-1)</h3>
+                <p class="text-xs text-slate-600 mb-4">اختبر قدرتك على تحليل المواقف الفيزيائية التالية ثم قارن إجابتك بالحل النموذجي:</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- سؤال 1 من المراجعة -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-blue-700">سؤال 1: الأجسام المشحونة</span>
+                            <p class="text-sm font-bold text-slate-800 mt-1 mb-3">
+                                بعد دلك مشط بسترة مصنوعة من الصوف يمكنه جذب قصاصات ورق صغيرة. لماذا يفقد المشط هذه القدرة بعد عدة دقائق؟
+                            </p>
+                        </div>
+                        <div>
+                            <button onclick="toggleRevAns('rev-ans-1')" class="text-xs font-bold text-blue-700 hover:underline">
+                                <i class="fa-solid fa-circle-question ml-1"></i> عرض التفسير الفيزيائي
+                            </button>
+                            <div id="rev-ans-1" class="hidden mt-2 p-3 bg-white rounded-lg border border-blue-200 text-xs text-slate-700 leading-relaxed">
+                                تتسرب الشحنات الفائضة (الإلكترونات) تدريجياً إلى جزيئات بخار الماء الموجودة في الهواء الرطب المحيط به أو عبر اليد، فيعود المشط متعادلاً كهربائياً.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- سؤال 3 من المراجعة -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-blue-700">سؤال 3: كرة البيلسان</span>
+                            <p class="text-sm font-bold text-slate-800 mt-1 mb-3">
+                                كرة البيلسان كرة صغيرة خفيفة مطلية بطبقة من الجرافيت أو الألومنيوم ومعلقة بخيط عازل. كيف تحدد ما إذا كانت متعادلة، أو موجبة، أو سالبة؟
+                            </p>
+                        </div>
+                        <div>
+                            <button onclick="toggleRevAns('rev-ans-2')" class="text-xs font-bold text-blue-700 hover:underline">
+                                <i class="fa-solid fa-circle-question ml-1"></i> عرض التفسير الفيزيائي
+                            </button>
+                            <div id="rev-ans-2" class="hidden mt-2 p-3 bg-white rounded-lg border border-blue-200 text-xs text-slate-700 leading-relaxed">
+                                نقرّب منها جسماً مشحوناً بشحنة معروفة (مثل قضيب مطاط سالب):
+                                <br>• إذا <strong>تنافرت</strong> معه فهي مشحونة بشحنة سالبة (نفس الشحنة).
+                                <br>• إذا <strong>انجذبت</strong> إليه نختبرها بقضيب زجاج موجب؛ فإن تنافرت مع الزجاج فهي موجبة، وإن انجذبت لكليهما فهي <strong>متعادلة</strong>!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- سؤال 5 من المراجعة -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-blue-700">سؤال 5: شحن الموصلات</span>
+                            <p class="text-sm font-bold text-slate-800 mt-1 mb-3">
+                                افترض أنك علّقت قضيباً فلزياً طويلاً بخيوط حرير بحيث أصبح معزولاً، ثم لامست أحد طرفيه بقضيب زجاجي مشحون. صف كيف يُشحن القضيب وحدد نوع شحنته.
+                            </p>
+                        </div>
+                        <div>
+                            <button onclick="toggleRevAns('rev-ans-3')" class="text-xs font-bold text-blue-700 hover:underline">
+                                <i class="fa-solid fa-circle-question ml-1"></i> عرض التفسير الفيزيائي
+                            </button>
+                            <div id="rev-ans-3" class="hidden mt-2 p-3 bg-white rounded-lg border border-blue-200 text-xs text-slate-700 leading-relaxed">
+                                القضيب الزجاجي موجب الشحنة؛ فعند ملامسته للقضيب الفلزي تنتقل إلكترونات من القضيب الفلزي إلى الزجاج، فيفقد الفلز إلكترونات ويُشحن بشحنة <strong>موجبة</strong> تتوزع فوراً على كامل سطحه الخارجي لأنه موصل.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- سؤال 6 من المراجعة -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-blue-700">سؤال 6: الشحن بالدلك</span>
+                            <p class="text-sm font-bold text-slate-800 mt-1 mb-3">
+                                يمكنك شحن قضيب مطاط بشحنة سالبة بدلكه بالصوف. ماذا يحدث عند دلك قضيب نحاس بالصوف وأنت تمسكه بيدك؟
+                            </p>
+                        </div>
+                        <div>
+                            <button onclick="toggleRevAns('rev-ans-4')" class="text-xs font-bold text-blue-700 hover:underline">
+                                <i class="fa-solid fa-circle-question ml-1"></i> عرض التفسير الفيزيائي
+                            </button>
+                            <div id="rev-ans-4" class="hidden mt-2 p-3 bg-white rounded-lg border border-blue-200 text-xs text-slate-700 leading-relaxed">
+                                النحاس موصل وجسم الإنسان موصل؛ لذا فإن أي شحنات تنتقل إلى قضيب النحاس ستنتقل مباشرة عبر جسمك إلى الأرض، ولن يحتفظ بشحنة ساكنة إلا إذا كان معزولاً بمقبض عازل.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="switchPhase('explain')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-6 rounded-xl transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span>السابق: الشرح</span>
+                </button>
+                <button onclick="switchPhase('evaluate')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3 px-6 rounded-xl shadow-md transition flex items-center gap-2">
+                    <span>الانتقال إلى المرحلة 5: اختبارات تقويم الأهداف</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- المرحلة 5: التقويم المستقل لكل هدف (EVALUATE)             -->
+        <!-- ========================================================= -->
+        <section id="phase-evaluate" class="hidden space-y-6">
+            <div class="bg-gradient-to-l from-slate-900 to-blue-950 text-white rounded-2xl p-6 shadow-md border-b-4 border-amber-500">
+                <span class="inline-block bg-amber-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2">المرحلة الخامسة: التقويم الشامل لكل هدف (Evaluate)</span>
+                <h2 class="text-2xl font-extrabold">اختبارات قياس إتقان أهداف الدرس الثلاثة</h2>
+                <p class="text-blue-200 text-sm mt-1">
+                    أجب عن الاختبار الخاص بكل هدف بشكل مستقل. عند حصولك على <strong>75% فأكثر (3 من 4)</strong> في اختبار الهدف، ستحصل على وسام إتقان الهدف وتُحدّث لوحة التقدم تلقائياً!
+                </p>
+            </div>
+
+            <!-- أزرار اختيار اختبار الهدف -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button onclick="selectQuizGoal(1)" id="quiz-selector-1" class="p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-right transition shadow-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-extrabold text-blue-700">اختبار الهدف الأول</span>
+                        <span id="quiz-status-1" class="text-xs font-bold px-2 py-0.5 rounded bg-white text-slate-600 border">لم يُختبر</span>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-900">قوى التجاذب والتنافر وأنواع الشحنات</h3>
+                </button>
+
+                <button onclick="selectQuizGoal(2)" id="quiz-selector-2" class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-400 text-right transition shadow-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-extrabold text-blue-700">اختبار الهدف الثاني</span>
+                        <span id="quiz-status-2" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border">لم يُختبر</span>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-900">فصل الشحنات الكهربائية وحفظ الشحنة</h3>
+                </button>
+
+                <button onclick="selectQuizGoal(3)" id="quiz-selector-3" class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-400 text-right transition shadow-sm">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-extrabold text-blue-700">اختبار الهدف الثالث</span>
+                        <span id="quiz-status-3" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border">لم يُختبر</span>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-900">الموصلات والعوازل وتأين الهواء</h3>
+                </button>
+            </div>
+
+            <!-- حاوية عرض أسئلة الاختبار النشط -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200" id="quiz-container">
+                <!-- يتم توليد الأسئلة هنا برمجياً -->
+            </div>
+
+            <!-- شهادة إتمام الدرس عند إتقان الأهداف الثلاثة -->
+            <div id="mastery-certificate" class="hidden bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border-4 border-amber-400 rounded-2xl p-6 text-center shadow-xl">
+                <div class="w-16 h-16 mx-auto rounded-full bg-amber-500 text-white flex items-center justify-center text-3xl mb-3 shadow-lg">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h3 class="text-2xl font-black text-amber-950">تهانينا! لقد أتقنت جميع أهداف الدرس 8-1 بنجاح</h3>
+                <p class="text-sm text-amber-900 mt-1 max-w-xl mx-auto">
+                    أثبتّ فهماً متميزاً لمفاهيم الكهرباء الساكنة، قوى التجاذب والتنافر، حفظ الشحنة وفصلها، والفرق بين الموصلات والعوازل.
+                </p>
+            </div>
+
+            <div class="flex justify-start">
+                <button onclick="switchPhase('elaborate')" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-6 rounded-xl transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span>السابق: التوسع والإثراء</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-4 border-t border-slate-800 mt-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>منصة الفيزياء التفاعلية • الفصل 8: الكهرباء الساكنة (الدرس 8-1: الشحنة الكهربائية)</p>
+            <p>مصممة وفق دورة التعلم الخماسية (5E Instructional Model)</p>
+        </div>
+    </footer>
+
+    <!-- المنطق التفاعلي للمنصة (JavaScript) -->
+    <script>
+        // ==========================================
+        // 1. إدارة التنقل بين مراحل دورة التعلم (5E)
+        // ==========================================
+        const phases = ['engage', 'explore', 'explain', 'elaborate', 'evaluate'];
+
+        function switchPhase(targetPhase) {
+            phases.forEach(p => {
+                const section = document.getElementById(`phase-${p}`);
+                const tab = document.getElementById(`tab-${p}`);
+                if (p === targetPhase) {
+                    section.classList.remove('hidden');
+                    tab.className = 'tab-active flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm transition-all duration-200 border border-transparent' + (p === 'evaluate' ? ' col-span-2 sm:col-span-1' : '');
+                } else {
+                    section.classList.add('hidden');
+                    if (p === 'evaluate') {
+                        tab.className = 'col-span-2 sm:col-span-1 bg-amber-50 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm transition-all duration-200 border border-amber-300';
+                    } else {
+                        tab.className = 'bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm transition-all duration-200 border border-slate-200';
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 2. تفاعلات المرحلة 1: التهيئة (Engage)
+        // ==========================================
+        function triggerDoorSpark() {
+            const bolt = document.getElementById('spark-bolt');
+            bolt.classList.remove('opacity-0');
+            bolt.classList.add('opacity-100', 'scale-125');
+            setTimeout(() => {
+                bolt.classList.remove('opacity-100', 'scale-125');
+                bolt.classList.add('opacity-0');
+            }, 600);
+        }
+
+        function toggleEngageAnswer() {
+            const ans = document.getElementById('engage-think-answer');
+            ans.classList.toggle('hidden');
+        }
+
+        // ==========================================
+        // 3. تفاعلات المرحلة 2: الاستكشاف (Explore)
+        // ==========================================
+        // --- محاكاة 1: المسطرة وقصاصات الورق ---
+        let rulerCharge = 0;
+        let chargeDecayInterval = null;
+
+        function initPaperScraps() {
+            const container = document.getElementById('paper-scraps-container');
+            container.innerHTML = '';
+            const colors = ['bg-white', 'bg-yellow-100', 'bg-sky-100', 'bg-rose-100', 'bg-emerald-100'];
+            for (let i = 0; i < 24; i++) {
+                const scrap = document.createElement('div');
+                const color = colors[i % colors.length];
+                const rot = (i * 27) % 60 - 30;
+                scrap.className = `paper-scrap w-3.5 h-2.5 ${color} border border-slate-300 shadow-sm rounded-xs transition-all duration-500`;
+                scrap.style.transform = `rotate(${rot}deg)`;
+                container.appendChild(scrap);
+            }
+        }
+
+        function rubRulerWithWool() {
+            const wool = document.getElementById('sim1-wool');
+            wool.classList.remove('hidden');
+            setTimeout(() => wool.classList.add('hidden'), 700);
+
+            rulerCharge = 100;
+            updateRulerUI();
+            document.getElementById('btn-approach-ruler').disabled = false;
+            document.getElementById('sim1-feedback').innerHTML = `
+                <strong class="text-blue-800">تم شحن المسطرة!</strong> اكتسبت المسطرة البلاستيكية شحنات سالبة (-) من الصوف. اضغط الآن على <strong>"2. قرّب للقصاصات"</strong>.
+            `;
+
+            if (chargeDecayInterval) clearInterval(chargeDecayInterval);
+            chargeDecayInterval = setInterval(() => {
+                if (rulerCharge > 0) {
+                    rulerCharge = Math.max(0, rulerCharge - 10);
+                    updateRulerUI();
+                    if (rulerCharge === 0) {
+                        dropPapers();
+                        document.getElementById('btn-approach-ruler').disabled = true;
+                        document.getElementById('sim1-feedback').innerHTML = `
+                            <strong class="text-amber-700">فقدت المسطرة شحنتها!</strong> تماماً كما في التجربة الواقعية، تفقد المسطرة خاصية الجذب بعد فترة قصيرة وتسقط القصاصات بفعل الجاذبية الأرضية.
+                        `;
+                    }
+                }
+            }, 1500);
+        }
+
+        function updateRulerUI() {
+            document.getElementById('ruler-charge-pct').innerText = `${rulerCharge}%`;
+            const status = document.getElementById('ruler-charge-status');
+            const icons = document.getElementById('ruler-charges-icons');
+            if (rulerCharge > 0) {
+                status.innerText = 'المسطرة: مشحونة (-)';
+                status.className = 'text-xs px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold';
+                const count = Math.ceil(rulerCharge / 20);
+                icons.innerHTML = Array(count).fill('<span>-</span>').join('');
+            } else {
+                status.innerText = 'المسطرة: متعادلة';
+                status.className = 'text-xs px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 font-bold';
+                icons.innerHTML = '';
+            }
+        }
+
+        function approachRulerToPapers() {
+            if (rulerCharge <= 0) return;
+            const ruler = document.getElementById('sim1-ruler');
+            ruler.style.top = '5.5rem';
+
+            const scraps = document.querySelectorAll('.paper-scrap');
+            scraps.forEach((scrap, idx) => {
+                if (idx % 2 === 0 || rulerCharge > 50) {
+                    const lift = -75 - (idx % 3) * 10;
+                    scrap.style.transform = `translateY(${lift}px) rotate(${(idx * 15) % 40}deg)`;
+                }
+            });
+
+            document.getElementById('sim1-feedback').innerHTML = `
+                <strong class="text-emerald-800">النتيجة:</strong> تتسارع قصاصات الورق رأسياً إلى أعلى نحو المسطرة بقوة جذب كهربائية <strong>أكبر من قوة الجاذبية الأرضية</strong> المؤثرة عليها لأسفل!
+            `;
+        }
+
+        function dropPapers() {
+            const ruler = document.getElementById('sim1-ruler');
+            ruler.style.top = '1.5rem';
+            const scraps = document.querySelectorAll('.paper-scrap');
+            scraps.forEach((scrap, idx) => {
+                const rot = (idx * 27) % 60 - 30;
+                scrap.style.transform = `translateY(0px) rotate(${rot}deg)`;
+            });
+        }
+
+        function resetSim1() {
+            if (chargeDecayInterval) clearInterval(chargeDecayInterval);
+            rulerCharge = 0;
+            updateRulerUI();
+            dropPapers();
+            document.getElementById('btn-approach-ruler').disabled = true;
+            document.getElementById('sim1-feedback').innerHTML = `
+                <strong>ملاحظة:</strong> قبل الدلك، تؤثر في القصاصات قوة الجاذبية الأرضية وقوة الطاولة العمودية. ابدأ بدلك المسطرة بالصوف!
+            `;
+        }
+
+        // --- محاكاة 2: الأشرطة اللاصقة B و T ---
+        let tapeMode = null; // 'similar' or 'different'
+
+        function runSimilarTapes() {
+            tapeMode = 'similar';
+            document.getElementById('tape-mode-label').innerText = 'الوضع: شريطان متماثلان (أُعدّا بالطريقة نفسها)';
+            const badge = document.getElementById('tape-result-badge');
+            badge.innerText = 'تنافر كهربائي';
+            badge.className = 'px-2.5 py-1 rounded-lg bg-red-100 text-red-800 font-extrabold';
+
+            const right = document.getElementById('tape-right');
+            const left = document.getElementById('tape-left');
+            document.getElementById('tape-right-name').innerText = 'B1';
+            document.getElementById('tape-left-name').innerText = 'B2';
+
+            right.style.transform = 'translateX(-22px) rotate(-14deg)';
+            left.style.transform = 'translateX(22px) rotate(14deg)';
+
+            document.getElementById('tape-right-charges').innerHTML = '<span class="text-blue-700">-</span><span class="text-blue-700">-</span><span class="text-blue-700">-</span>';
+            document.getElementById('tape-left-charges').innerHTML = '<span class="text-blue-700">-</span><span class="text-blue-700">-</span><span class="text-blue-700">-</span>';
+
+            document.getElementById('tape-force-indicator').innerHTML = '<span class="text-red-600"><i class="fa-solid fa-arrows-left-right ml-1"></i> تنافر</span>';
+            document.getElementById('sim2-feedback').innerHTML = `
+                <strong class="text-red-800">الاستنتاج (الشحنات المتماثلة):</strong> لأن الشريطين أُعدّا بالطريقة نفسها (أُلصقا على الطاولة وسُحبا بسرعة)، فإن لهما النوع نفسه من الشحنة، ولذلك <strong>يتنافران</strong>.
+            `;
+        }
+
+        function runDifferentTapes() {
+            tapeMode = 'different';
+            document.getElementById('tape-mode-label').innerText = 'الوضع: شريط علوي (T) وشريط سفلي (B)';
+            const badge = document.getElementById('tape-result-badge');
+            badge.innerText = 'تجاذب كهربائي';
+            badge.className = 'px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold';
+
+            const right = document.getElementById('tape-right');
+            const left = document.getElementById('tape-left');
+            document.getElementById('tape-right-name').innerText = 'T';
+            document.getElementById('tape-left-name').innerText = 'B';
+
+            right.style.transform = 'translateX(18px) rotate(12deg)';
+            left.style.transform = 'translateX(-18px) rotate(-12deg)';
+
+            document.getElementById('tape-right-charges').innerHTML = '<span class="text-red-600">+</span><span class="text-red-600">+</span><span class="text-red-600">+</span>';
+            document.getElementById('tape-left-charges').innerHTML = '<span class="text-blue-700">-</span><span class="text-blue-700">-</span><span class="text-blue-700">-</span>';
+
+            document.getElementById('tape-force-indicator').innerHTML = '<span class="text-emerald-600"><i class="fa-solid fa-arrows-to-dot ml-1"></i> تجاذب</span>';
+            document.getElementById('sim2-feedback').innerHTML = `
+                <strong class="text-emerald-800">الاستنتاج (الشحنات المختلفة):</strong> عند لصق شريط (T) فوق شريط (B) وتفريغهما ثم سحبهما عن بعضهما، يُشحن (T) بشحنة <strong>موجبة (+)</strong> ويُشحن (B) بشحنة <strong>سالبة (-)</strong>، ولذلك <strong>يتجاذبان</strong>. جرب تقريب المشط أو الزجاج لتتأكد!
+            `;
+        }
+
+        function testRodWithTapes(rodType) {
+            if (tapeMode !== 'different') {
+                runDifferentTapes();
+            }
+            if (rodType === 'comb') {
+                document.getElementById('sim2-feedback').innerHTML = `
+                    <strong class="text-blue-900">اختبار المشط البلاستيكي السالب (-):</strong> ينجذب الشريط العلوي <strong>(T)</strong> نحو المشط لأن شحنته موجبة (+)، بينما يتنافر الشريط السفلي <strong>(B)</strong> مع المشط لأن شحنته سالبة (-).
+                `;
+            } else {
+                document.getElementById('sim2-feedback').innerHTML = `
+                    <strong class="text-red-900">اختبار الزجاج الموجب (+):</strong> يتنافر الشريط العلوي <strong>(T)</strong> مع الزجاج لأن شحنته موجبة (+)، بينما ينجذب الشريط السفلي <strong>(B)</strong> نحو الزجاج لأن شحنته سالبة (-).
+                `;
+            }
+        }
+
+        // ==========================================
+        // 4. تفاعلات المرحلة 3: الشرح (Explain)
+        // ==========================================
+        function switchExplainTab(tabNum) {
+            [1, 2, 3].forEach(n => {
+                const btn = document.getElementById(`exp-tab-${n}`);
+                const content = document.getElementById(`exp-content-${n}`);
+                if (n === tabNum) {
+                    btn.className = 'flex-1 py-3.5 px-4 text-sm font-extrabold text-blue-700 border-b-4 border-blue-700 bg-white transition';
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = 'flex-1 py-3.5 px-4 text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        // محاكي سلسلة الدلك الكهربائي
+        function calculateTribo() {
+            const sel1 = document.getElementById('tribo-mat1');
+            const sel2 = document.getElementById('tribo-mat2');
+            const rank1 = parseInt(sel1.value);
+            const rank2 = parseInt(sel2.value);
+            const name1 = sel1.options[sel1.selectedIndex].text.split(' (')[0];
+            const name2 = sel2.options[sel2.selectedIndex].text.split(' (')[0];
+            const resBox = document.getElementById('tribo-result');
+
+            if (rank1 === rank2) {
+                resBox.innerHTML = `<span class="text-slate-600 font-bold">اختر مادتين مختلفتين لملاحظة انتقال الإلكترونات بينهما.</span>`;
+                return;
+            }
+
+            const posMat = rank1 < rank2 ? name1 : name2;
+            const negMat = rank1 < rank2 ? name2 : name1;
+
+            resBox.innerHTML = `
+                <div class="space-y-1">
+                    <p class="font-bold text-slate-900">عند دلك <span class="text-blue-700">${name1}</span> مع <span class="text-blue-700">${name2}</span>:</p>
+                    <p>• <strong class="text-red-600">${posMat}</strong> يقع أعلى في السلسلة، لذا <strong>يفقد إلكترونات</strong> ويصبح <strong>موجب الشحنة (+)</strong>.</p>
+                    <p>• <strong class="text-blue-600">${negMat}</strong> يقع أسفل في السلسلة، لذا <strong>يكتسب إلكترونات</strong> ويصبح <strong>سالب الشحنة (-)</strong>.</p>
+                </div>
+            `;
+        }
+
+        // محاكاة مجهرية للمطاط والصوف
+        let microRubbed = false;
+
+        function renderMicroParticles() {
+            const rubberBox = document.getElementById('rubber-particles');
+            const woolBox = document.getElementById('wool-particles');
+            const rubberLabel = document.getElementById('rubber-net-label');
+            const woolLabel = document.getElementById('wool-net-label');
+            const arrow = document.getElementById('electron-transfer-arrow');
+
+            if (!microRubbed) {
+                rubberBox.innerHTML = Array(4).fill('<span class="w-5 h-5 rounded-full charge-pos text-xs font-black flex items-center justify-center">+</span><span class="w-5 h-5 rounded-full charge-neg text-xs font-black flex items-center justify-center">-</span>').join('');
+                woolBox.innerHTML = Array(4).fill('<span class="w-5 h-5 rounded-full charge-pos text-xs font-black flex items-center justify-center">+</span><span class="w-5 h-5 rounded-full charge-neg text-xs font-black flex items-center justify-center">-</span>').join('');
+                rubberLabel.innerText = 'متعادل (4+ ، 4-)';
+                woolLabel.innerText = 'متعادلة (4+ ، 4-)';
+                arrow.innerHTML = 'المجموع الكلي للشحنة = صفر (متعادلان)';
+                arrow.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-slate-700 text-slate-300';
+            } else {
+                // انتقل 3 إلكترونات من الصوف إلى المطاط
+                rubberBox.innerHTML = 
+                    Array(4).fill('<span class="w-5 h-5 rounded-full charge-pos text-xs font-black flex items-center justify-center">+</span>').join('') +
+                    Array(7).fill('<span class="w-5 h-5 rounded-full charge-neg text-xs font-black flex items-center justify-center">-</span>').join('');
+                woolBox.innerHTML = 
+                    Array(4).fill('<span class="w-5 h-5 rounded-full charge-pos text-xs font-black flex items-center justify-center">+</span>').join('') +
+                    Array(1).fill('<span class="w-5 h-5 rounded-full charge-neg text-xs font-black flex items-center justify-center">-</span>').join('');
+                rubberLabel.innerHTML = '<span class="text-blue-400">سالب الشحنة (4+ ، 7-)</span>';
+                woolLabel.innerHTML = '<span class="text-red-400">موجب الشحنة (4+ ، 1-)</span>';
+                arrow.innerHTML = '<i class="fa-solid fa-arrow-up text-amber-400 ml-1"></i> انتقلت 3 إلكترونات (-) من الصوف إلى المطاط (الشحنة محفوظة)';
+                arrow.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+            }
+        }
+
+        function simulateMicroRub() {
+            microRubbed = true;
+            renderMicroParticles();
+        }
+
+        function resetMicroRub() {
+            microRubbed = false;
+            renderMicroParticles();
+        }
+
+        // محاكاة الموصل والعازل (الشكل 8-5)
+        let conductorCount = 0;
+        let insulatorCount = 0;
+
+        function addChargeToSphere(type) {
+            if (type === 'conductor') {
+                const sphere = document.getElementById('conductor-sphere');
+                conductorCount = Math.min(12, conductorCount + 3);
+                sphere.innerHTML = '';
+                const radius = 52;
+                for (let i = 0; i < conductorCount; i++) {
+                    const angle = (i / conductorCount) * 2 * Math.PI;
+                    const x = 62 + radius * Math.cos(angle) - 7;
+                    const y = 62 + radius * Math.sin(angle) - 7;
+                    const dot = document.createElement('span');
+                    dot.className = 'absolute w-3.5 h-3.5 rounded-full charge-pos text-[10px] font-black flex items-center justify-center transition-all';
+                    dot.style.left = `${x}px`;
+                    dot.style.top = `${y}px`;
+                    dot.innerText = '+';
+                    sphere.appendChild(dot);
+                }
+            } else {
+                const sphere = document.getElementById('insulator-sphere');
+                if (insulatorCount === 0) sphere.innerHTML = '';
+                if (insulatorCount >= 9) return;
+                // تبقى الشحنات متجمعة في منطقة واحدة (الزاوية العلوية اليمنى مثلاً)
+                const positions = [
+                    {x: 75, y: 25}, {x: 88, y: 38}, {x: 68, y: 40},
+                    {x: 82, y: 52}, {x: 92, y: 26}, {x: 65, y: 22},
+                    {x: 76, y: 62}, {x: 95, y: 48}, {x: 60, y: 52}
+                ];
+                for (let k = 0; k < 3 && insulatorCount < 9; k++) {
+                    const pos = positions[insulatorCount];
+                    const dot = document.createElement('span');
+                    dot.className = 'absolute w-3.5 h-3.5 rounded-full charge-pos text-[10px] font-black flex items-center justify-center';
+                    dot.style.left = `${pos.x}px`;
+                    dot.style.top = `${pos.y}px`;
+                    dot.innerText = '+';
+                    sphere.appendChild(dot);
+                    insulatorCount++;
+                }
+            }
+        }
+
+        function resetSpheres() {
+            conductorCount = 0;
+            insulatorCount = 0;
+            document.getElementById('conductor-sphere').innerHTML = '<span class="text-[11px] font-bold text-slate-700 pointer-events-none">انقر للشحن</span>';
+            document.getElementById('insulator-sphere').innerHTML = '<span class="text-[11px] font-bold text-amber-900 pointer-events-none">انقر للشحن</span>';
+        }
+
+        // ==========================================
+        // 5. تفاعلات المرحلة 4: التوسع (Elaborate)
+        // ==========================================
+        function toggleRevAns(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        // ==========================================
+        // 6. تفاعلات المرحلة 5: اختبارات تقويم الأهداف الثلاثة
+        // ==========================================
+        const quizzesData = {
+            1: {
+                title: "اختبار تقويم الهدف الأول: قوى التجاذب والتنافر وأنواع الشحنات",
+                goalDesc: "توضيح أن الأجسام المشحونة تؤثر بقوى تجاذب وتنافر.",
+                questions: [
+                    {
+                        q: "عند تقريب شريطين لاصقين أُعدّا بالطريقة نفسها (أُلصقا على سطح الطاولة وسُحبا بسرعة)، ماذا يحدث بينهما ولماذا؟",
+                        options: [
+                            "يتجاذبان لأن لهما شحنتين مختلفتين",
+                            "يتنافران لأن لهما النوع نفسه من الشحنة",
+                            "لا يتأثران ببعضهما لأن الشريط اللاصق عازل",
+                            "يتجاذبان ثم يتنافران فوراً"
+                        ],
+                        correct: 1,
+                        explanation: "بما أن الشريطين أُعدّا بالطريقة نفسها، فقد اكتسبا النوع نفسه من الشحنة الكهربائية، والشحنات المتماثلة تتنافر."
+                    },
+                    {
+                        q: "ترجمة كلمة (عنبر / كهرمان) إلى اللغة اليونانية التي اشتُق منها مصطلح الكهرباء هي:",
+                        options: [
+                            "بروتون",
+                            "بلازما",
+                            "إلكترون",
+                            "نيوترون"
+                        ],
+                        correct: 2,
+                        explanation: "لاحظ قدماء الإغريق خاصية الجذب عند دلك العنبر (الكهرمان)، وترجمتها باليونانية هي (إلكترون)."
+                    },
+                    {
+                        q: "وفق تسمية بنيامين فرانكلين للشحنات الكهربائية، ما نوع الشحنة التي يكتسبها كل من المطاط والزجاج عند دلكهما عادة؟",
+                        options: [
+                            "المطاط موجب والزجاج سالب",
+                            "كلاهما يكتسب شحنة موجبة",
+                            "المطاط سالب والزجاج موجب",
+                            "كلاهما يكتسب شحنة سالبة"
+                        ],
+                        correct: 2,
+                        explanation: "وفق اصطلاح بنيامين فرانكلين، يشحن المطاط والبلاستيك بشحنة سالبة عند دلكهما، بينما يشحن الزجاج والصوف بشحنة موجبة."
+                    },
+                    {
+                        q: "في التجربة الاستهلالية، تتسارع قصاصات الورق رأسياً إلى أعلى نحو المسطرة البلاستيكية المدلوكة لأن:",
+                        options: [
+                            "قوة الجاذبية الأرضية تنعدم تماماً",
+                            "قوة الجذب الكهربائية المؤثرة في القصاصات أكبر من قوة الجاذبية الأرضية",
+                            "قصاصات الورق تفقد كتلتها عند اقتراب المسطرة",
+                            "الهواء يدفع القصاصات نحو المسطرة"
+                        ],
+                        correct: 1,
+                        explanation: "تتغلب قوة الجذب الكهربائية المؤثرة عن بُعد على قوة الجاذبية الأرضية، مما يسبب تسارع القصاصات لأعلى."
+                    }
+                ]
+            },
+            2: {
+                title: "اختبار تقويم الهدف الثاني: فصل الشحنات وحفظ الشحنة",
+                goalDesc: "إثبات أن عملية الشحن هي فصل للشحنات الكهربائية، وليس إنتاجها.",
+                questions: [
+                    {
+                        q: "عند دلك قضيب مطاط صلب بقطعة صوف، يصبح المطاط سالب الشحنة والصوف موجب الشحنة. التفسير المجهري الصحيح لذلك هو:",
+                        options: [
+                            "تنتقل البروتونات الموجبة من المطاط إلى الصوف",
+                            "تُستحدث شحنات سالبة جديدة داخل المطاط",
+                            "تنتقل الإلكترونات السالبة من ذرات الصوف إلى ذرات المطاط",
+                            "تفنى الشحنات الموجبة في المطاط"
+                        ],
+                        correct: 2,
+                        explanation: "الشحنة محفوظة ولا تفنى ولا تُستحدث؛ وما يحدث عند الدلك هو انتقال الإلكترونات السالبة من الصوف إلى المطاط."
+                    },
+                    {
+                        q: "تكون الذرة متعادلة كهربائياً عندما:",
+                        options: [
+                            "تخلو من الإلكترونات والبروتونات تماماً",
+                            "تكون الشحنة الموجبة في النواة مساوية للشحنة السالبة للإلكترونات حولها",
+                            "يكون عدد الإلكترونات أكبر من عدد البروتونات",
+                            "تفقد جميع إلكترونات مداراتها الخارجية"
+                        ],
+                        correct: 1,
+                        explanation: "تتعادل الذرة كهربائياً عندما تتساوى الشحنة الموجبة للنواة مع الشحنة السالبة للإلكترونات المحيطة بها."
+                    },
+                    {
+                        q: "العالم الذي اكتشف عام 1897م أن المواد جميعها تحتوي على جسيمات صغيرة جداً سالبة الشحنة (الإلكترونات) هو:",
+                        options: [
+                            "ج. ج. طومسون",
+                            "أرنست راذرفورد",
+                            "بنيامين فرانكلين",
+                            "إسحاق نيوتن"
+                        ],
+                        correct: 0,
+                        explanation: "اكتشف ج. ج. طومسون الإلكترونات عام 1897م، بينما اكتشف راذرفورد النواة الموجبة بين عامي 1909 و1911م."
+                    },
+                    {
+                        q: "بالاستعانة بسلسلة الدلك الكهربائي، عند دلك الزجاج بالحرير فإن:",
+                        options: [
+                            "الزجاج يكتسب إلكترونات ويصبح سالباً",
+                            "الزجاج يفقد إلكترونات ويصبح موجباً، والحرير يكتسبها ويصبح سالباً",
+                            "كلاهما يصبح متعادلاً",
+                            "الحرير يفقد بروتونات ويصبح سالباً"
+                        ],
+                        correct: 1,
+                        explanation: "يقع الزجاج في أعلى سلسلة الدلك مقارنة بالحرير، لذا يفقد إلكترونات ويصبح موجب الشحنة، بينما يكتسبها الحرير ويصبح سالب الشحنة."
+                    }
+                ]
+            },
+            3: {
+                title: "اختبار تقويم الهدف الثالث: الموصلات والعوازل وتأين الهواء",
+                goalDesc: "وصف الاختلافات بين الموصلات والعوازل (ومتى يصبح الهواء موصلاً).",
+                questions: [
+                    {
+                        q: "عند وضع شحنات كهربائية على كرة فلزية موصلة معزولة، فإن هذه الشحنات:",
+                        options: [
+                            "تبقى متجمعة في نقطة اللمس فقط ولا تتحرك",
+                            "تتوزع بسرعة على كامل السطح الخارجي للكرة",
+                            "تتجمع جميعها في مركز الكرة الداخلي",
+                            "تختفي فوراً دون أن تنتقل"
+                        ],
+                        correct: 1,
+                        explanation: "بسبب وجود إلكترونات حرة الحركة في الفلزات، تتنافر الشحنات وتنتشر بسرعة لتتوزع على كامل السطح الخارجي للموصل."
+                    },
+                    {
+                        q: "رغم أن الألماس والجرافيت يتركبان من ذرات الكربون نفسها، إلا أن الجرافيت موصل والألماس عازل بسبب:",
+                        options: [
+                            "لون الجرافيت الأسود وشفافية الألماس",
+                            "وجود رابطة رابعة ضعيفة في الجرافيت تسمح بحركة محدودة للإلكترونات، بينما ترتبط الذرات في الألماس بأربع روابط قوية",
+                            "أن الألماس يحتوي على بروتونات أكثر",
+                            "أن الجرافيت فلز انتقالي"
+                        ],
+                        correct: 1,
+                        explanation: "ترتبط كل ذرة كربون في الألماس بأربع ذرات بروابط قوية، أما في الجرافيت فتكون ثلاث روابط قوية ورابطة رابعة ضعيفة تسمح للإلكترونات بالحركة."
+                    },
+                    {
+                        q: "أيّ المواد التالية تُعدّ مثالاً على مادة عازلة للكهرباء؟",
+                        options: [
+                            "النحاس والألومنيوم",
+                            "البلازما المتأينة",
+                            "الزجاج والخشب الجاف",
+                            "الجرافيت"
+                        ],
+                        correct: 2,
+                        explanation: "الزجاج والخشب الجاف والبلاستيك والهواء الجاف جميعها عوازل جيدة لا تسمح بانتقال الشحنات خلالها بسهولة."
+                    },
+                    {
+                        q: "كيف يتحول الهواء العازل إلى موصل لحظي أثناء حدوث البرق أو الشرارة الكهربائية؟",
+                        options: [
+                            "تعمل الشحنات الزائدة الكبيرة على فصل الإلكترونات من جزيئات الهواء فتتكوّن البلازما الموصلة",
+                            "ينخفض ضغط الهواء إلى الصفر",
+                            "يتحول الهواء إلى بخار ماء سائل",
+                            "تتوقف حركة جزيئات الهواء تماماً"
+                        ],
+                        correct: 0,
+                        explanation: "تؤدي الشحنات الزائدة الكبيرة إلى تأين جزيئات الهواء وتكوين البلازما (إلكترونات وأيونات حرة الحركة) التي تعمل كموصل تتفرغ عبره الشحنات."
+                    }
+                ]
+            }
+        };
+
+        let currentQuizGoal = 1;
+        const userAnswers = { 1: {}, 2: {}, 3: {} };
+        const goalCompleted = { 1: false, 2: false, 3: false };
+
+        function selectQuizGoal(goalNum) {
+            currentQuizGoal = goalNum;
+            [1, 2, 3].forEach(n => {
+                const btn = document.getElementById(`quiz-selector-${n}`);
+                if (n === goalNum) {
+                    btn.className = 'p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-right transition shadow-sm';
+                } else {
+                    btn.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-400 text-right transition shadow-sm';
+                }
+            });
+            renderQuiz(goalNum);
+        }
+
+        function renderQuiz(goalNum) {
+            const quiz = quizzesData[goalNum];
+            const container = document.getElementById('quiz-container');
+            
+            let html = `
+                <div class="border-b border-slate-200 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900">${quiz.title}</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">الهدف المستهدف: ${quiz.goalDesc}</p>
+                    </div>
+                    <span class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-lg self-start">4 أسئلة • درجة الإتقان: 3/4 (75%)</span>
+                </div>
+                <div class="space-y-6">
+            `;
+
+            quiz.questions.forEach((item, qIdx) => {
+                const selectedOpt = userAnswers[goalNum][qIdx];
+                html += `
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200" id="q-block-${goalNum}-${qIdx}">
+                        <p class="font-extrabold text-sm text-slate-900 mb-3">
+                            <span class="inline-block w-6 h-6 rounded-full bg-blue-700 text-white text-xs text-center leading-6 ml-2">${qIdx + 1}</span>
+                            ${item.q}
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                `;
+
+                item.options.forEach((opt, optIdx) => {
+                    const isChecked = selectedOpt === optIdx;
+                    html += `
+                        <label onclick="recordAnswer(${goalNum}, ${qIdx}, ${optIdx})" class="cursor-pointer p-3 rounded-xl border ${isChecked ? 'border-blue-600 bg-blue-50 font-bold text-blue-950' : 'border-slate-200 bg-white hover:bg-slate-100 text-slate-700'} text-xs flex items-center gap-2.5 transition">
+                            <input type="radio" name="q_${goalNum}_${qIdx}" ${isChecked ? 'checked' : ''} class="accent-blue-600 w-4 h-4 shrink-0">
+                            <span>${opt}</span>
+                        </label>
+                    `;
+                });
+
+                html += `
+                        </div>
+                        <div id="feedback-${goalNum}-${qIdx}" class="hidden mt-3 p-3 rounded-lg text-xs leading-relaxed"></div>
+                    </div>
+                `;
+            });
+
+            html += `
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex gap-2">
+                        <button onclick="gradeQuiz(${goalNum})" class="bg-blue-700 hover:bg-blue-800 text-white font-extrabold py-2.5 px-6 rounded-xl text-sm shadow transition">
+                            <i class="fa-solid fa-check-double ml-1"></i> تصحيح اختبار الهدف ${goalNum}
+                        </button>
+                        <button onclick="resetQuiz(${goalNum})" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 px-4 rounded-xl text-sm transition">
+                            <i class="fa-solid fa-rotate-right ml-1"></i> إعادة المحاولة
+                        </button>
+                    </div>
+                    <div id="quiz-score-banner-${goalNum}" class="text-sm font-extrabold"></div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function recordAnswer(goalNum, qIdx, optIdx) {
+            userAnswers[goalNum][qIdx] = optIdx;
+            renderQuiz(goalNum);
+        }
+
+        function gradeQuiz(goalNum) {
+            const quiz = quizzesData[goalNum];
+            const answers = userAnswers[goalNum];
+            
+            if (Object.keys(answers).length < quiz.questions.length) {
+                const banner = document.getElementById(`quiz-score-banner-${goalNum}`);
+                banner.innerHTML = `<span class="text-amber-600"><i class="fa-solid fa-circle-exclamation ml-1"></i> يرجى الإجابة عن جميع الأسئلة الأربعة أولاً!</span>`;
+                return;
+            }
+
+            let score = 0;
+            quiz.questions.forEach((item, qIdx) => {
+                const userAns = answers[qIdx];
+                const fbBox = document.getElementById(`feedback-${goalNum}-${qIdx}`);
+                fbBox.classList.remove('hidden');
+
+                if (userAns === item.correct) {
+                    score++;
+                    fbBox.className = 'mt-3 p-3 rounded-lg text-xs leading-relaxed bg-emerald-50 border border-emerald-300 text-emerald-900';
+                    fbBox.innerHTML = `<strong><i class="fa-solid fa-circle-check text-emerald-600 ml-1"></i> إجابة صحيحة!</strong> ${item.explanation}`;
+                } else {
+                    fbBox.className = 'mt-3 p-3 rounded-lg text-xs leading-relaxed bg-red-50 border border-red-300 text-red-900';
+                    fbBox.innerHTML = `<strong><i class="fa-solid fa-circle-xmark text-red-600 ml-1"></i> إجابة غير صحيحة.</strong> الإجابة الصحيحة هي: <u>${item.options[item.correct]}</u>.<br>${item.explanation}`;
+                }
+            });
+
+            const pct = Math.round((score / quiz.questions.length) * 100);
+            const passed = score >= 3;
+            const banner = document.getElementById(`quiz-score-banner-${goalNum}`);
+            const statusBadge = document.getElementById(`quiz-status-${goalNum}`);
+
+            if (passed) {
+                goalCompleted[goalNum] = true;
+                banner.innerHTML = `<span class="text-emerald-700 bg-emerald-100 px-3 py-1.5 rounded-xl border border-emerald-300"><i class="fa-solid fa-medal ml-1"></i> ممتاز! الدرجة: ${score}/4 (${pct}%) - تم إتقان الهدف!</span>`;
+                statusBadge.innerText = `مُتقن (${pct}%)`;
+                statusBadge.className = 'text-xs font-extrabold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300';
+            } else {
+                goalCompleted[goalNum] = false;
+                banner.innerHTML = `<span class="text-red-700 bg-red-100 px-3 py-1.5 rounded-xl border border-red-300">الدرجة: ${score}/4 (${pct}%) - راجع التغذية الراجعة وأعد المحاولة للوصول إلى 75%</span>`;
+                statusBadge.innerText = `يحتاج مراجعة (${pct}%)`;
+                statusBadge.className = 'text-xs font-extrabold px-2 py-0.5 rounded bg-red-100 text-red-800 border border-red-300';
+            }
+
+            updateOverallProgress();
+        }
+
+        function resetQuiz(goalNum) {
+            userAnswers[goalNum] = {};
+            goalCompleted[goalNum] = false;
+            const statusBadge = document.getElementById(`quiz-status-${goalNum}`);
+            statusBadge.innerText = 'لم يُختبر';
+            statusBadge.className = 'text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border';
+            updateOverallProgress();
+            renderQuiz(goalNum);
+        }
+
+        function updateOverallProgress() {
+            let completedCount = 0;
+            [1, 2, 3].forEach(n => {
+                const badge = document.getElementById(`goal-badge-${n}`);
+                const card = document.getElementById(`goal-card-${n}`);
+                if (goalCompleted[n]) {
+                    completedCount++;
+                    badge.innerHTML = '<i class="fa-solid fa-circle-check ml-1"></i>مُتقن';
+                    badge.className = 'text-[11px] font-extrabold px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0';
+                    card.className = 'bg-emerald-950/40 border border-emerald-600/60 rounded-xl p-2.5 flex items-center justify-between gap-2 transition-all';
+                } else {
+                    badge.innerHTML = '<i class="fa-regular fa-clock ml-1"></i>قيد التعلم';
+                    badge.className = 'text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-700 text-slate-300 shrink-0';
+                    card.className = 'bg-slate-800/60 border border-slate-700 rounded-xl p-2.5 flex items-center justify-between gap-2 transition-all';
+                }
+            });
+
+            const pct = (completedCount / 3) * 100;
+            document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+            document.getElementById('overall-progress-text').innerText = `${completedCount}/3`;
+
+            const cert = document.getElementById('mastery-certificate');
+            if (completedCount === 3) {
+                cert.classList.remove('hidden');
+            } else {
+                cert.classList.add('hidden');
+            }
+        }
+
+        // تهيئة العناصر عند تحميل الصفحة
+        window.onload = function() {
+            initPaperScraps();
+            calculateTribo();
+            renderMicroParticles();
+            renderQuiz(1);
+        };
+    </script>
+</body>
+</html>
